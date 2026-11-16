@@ -78,19 +78,21 @@ with a real re-export in a separate upstream-compatible change.
 bun run --cwd packages/util test
 ```
 
-Result: **136 pass, 1 skip, 3 fail**, 353 expectations, 140 tests across 20
-files. The three failures are the default 5s timeout on this machine:
+Result: **147 pass, 1 skip, 3 fail**, 384 expectations, 151 tests across 21
+files. The failures vary between runs and are all the default 5s timeout on
+this machine. This run:
 
-- `observability-otlp.test.ts`: one test, 34.4s
-- `qr.test.ts`: two tests, 6.7s and 8.3s
+- `observability-otlp.test.ts`: one test, 45.0s
+- `global.test.ts`: two tests, 6.9s and 5.1s
 
-Re-running just those files with a larger limit passes:
+An earlier run timed out on the two `qr.test.ts` cases instead. Re-running the
+slow files with a larger limit passes:
 
 ```sh
-bun test --timeout 120000 test/observability-otlp.test.ts test/qr.test.ts
+bun test --timeout 120000 test/global.test.ts test/global-roots.test.ts test/observability-otlp.test.ts test/qr.test.ts
 ```
 
-Result: **22 pass, 0 fail**, 77 expectations.
+Result: **27 pass, 0 fail**, 104 expectations.
 
 Zoveli helper tests:
 
