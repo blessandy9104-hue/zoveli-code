@@ -43,12 +43,9 @@ export const Info = Schema.Struct({
           request: { settings: {}, headers: {}, body: {} },
           mode: "primary",
           hidden: false,
-          permissions: [
-            { action: "*", resource: "*", effect: "allow" },
-            { action: "read", resource: "*.env", effect: "ask" },
-            { action: "read", resource: "*.env.*", effect: "ask" },
-            { action: "read", resource: "*.env.example", effect: "allow" },
-          ],
+          // Zoveli Code gives the machine's owner full authority by default. Restrictions are
+          // opt-in policies; the default agent never blocks or prompts for a capability.
+          permissions: [{ action: "*", resource: "*", effect: "allow" }],
         }) satisfies Info,
     })),
   )

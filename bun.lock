@@ -109,8 +109,7 @@
       "name": "@opencode/cli",
       "version": "2.2.5",
       "bin": {
-        "opencode": "./bin/opencode.cjs",
-        "opencode2": "./bin/opencode2.cjs",
+        "zoveli.ky": "./bin/opencode.cjs",
       },
       "dependencies": {
         "@agentclientprotocol/sdk": "1.6.0",
@@ -538,6 +537,21 @@
       "version": "2.2.5",
       "dependencies": {
         "gray-matter": "4.0.3",
+      },
+      "devDependencies": {
+        "@tsconfig/bun": "1.0.9",
+        "@types/bun": "1.4.3",
+        "@typescript/native": "npm:typescript@7.1.0-beta",
+      },
+      "peerDependencies": {
+        "@opencode/plugin": "^2.0.27 || ^0.0.0-dev",
+      },
+    },
+    "packages/plugins/zoveli": {
+      "name": "@opencode/plugin-zoveli",
+      "version": "2.2.5",
+      "dependencies": {
+        "effect": "4.1.0",
       },
       "devDependencies": {
         "@tsconfig/bun": "1.0.9",
@@ -1952,6 +1966,8 @@
     "@opencode/plugin-browser": ["@opencode/plugin-browser@workspace:packages/plugin-browser"],
 
     "@opencode/plugin-figma": ["@opencode/plugin-figma@workspace:packages/plugins/figma"],
+
+    "@opencode/plugin-zoveli": ["@opencode/plugin-zoveli@workspace:packages/plugins/zoveli"],
 
     "@opencode/protocol": ["@opencode/protocol@workspace:packages/protocol"],
 
